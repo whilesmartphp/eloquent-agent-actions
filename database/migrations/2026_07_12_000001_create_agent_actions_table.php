@@ -21,6 +21,10 @@ return new class extends Migration
             $table->string('status')->default('proposed');
             $table->string('idempotency_key')->unique();
 
+            // Correlates actions proposed together so they can be confirmed or
+            // rejected as one unit. Null for a standalone action.
+            $table->uuid('batch')->nullable();
+
             $table->nullableMorphs('executed_resource', 'agent_actions_exec_resource_index');
             $table->text('error')->nullable();
 
@@ -37,6 +41,7 @@ return new class extends Migration
 
             $table->index(['owner_type', 'owner_id', 'status']);
             $table->index(['next_trigger_at', 'status']);
+            $table->index(['batch', 'status']);
         });
     }
 

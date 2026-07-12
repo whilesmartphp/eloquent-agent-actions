@@ -22,6 +22,11 @@ abstract class TestCase extends BaseTestCase
             $table->string('label')->nullable();
             $table->timestamps();
         });
+
+        Schema::create('test_owners', function (Blueprint $table) {
+            $table->id();
+            $table->timestamps();
+        });
     }
 
     protected function getPackageProviders($app): array

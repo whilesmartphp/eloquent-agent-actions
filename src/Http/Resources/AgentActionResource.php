@@ -20,6 +20,7 @@ class AgentActionResource extends JsonResource
             'auto_confirm' => (bool) $this->auto_confirm,
             'status' => $this->status?->value,
             'idempotency_key' => $this->idempotency_key,
+            'batch' => $this->batch,
             'executed_resource_type' => $this->executed_resource_type,
             'executed_resource_id' => $this->executed_resource_id,
             'error' => $this->error,

@@ -89,6 +89,35 @@ action failed with the message. Each run fires `AgentActionExecuted` or
 | GET | `/api/agent-actions/{action}` | Show |
 | POST | `/api/agent-actions/{action}/confirm` | Confirm, then execute now or arm for the scheduler |
 | POST | `/api/agent-actions/{action}/reject` | Reject |
+| GET | `/api/agent-actions/batches/{batch}` | Show a batch's members |
+| POST | `/api/agent-actions/batches/{batch}/confirm` | Confirm every pending member |
+| POST | `/api/agent-actions/batches/{batch}/reject` | Reject every pending member |
+
+## Action batches
+
+When an agent proposes several actions from one instruction (say the line items
+of a receipt, or a set of transfers), batch them so the user confirms or
+rejects the set in one call instead of one round-trip per action. Batch with the
+trait:
+
+```php
+$actions = $workspace->proposeActionBatch([
+    ['action_type' => 'record_transaction', 'payload' => ['amount' => 12.5]],
+    ['action_type' => 'record_transaction', 'payload' => ['amount' => 40.0]],
+], ['risk' => 'low']);          // second arg: attributes shared by every member
+
+$batch = $actions->first()->batch;
+```
+
+A batch is just a set of ordinary actions sharing a `batch` id. Confirming the
+batch applies the normal per-action rule to each member: an immediate one runs
+now, a future-scheduled one is armed. It is partial-safe and idempotent, one
+member failing does not block the rest, already-resolved members are skipped on
+a retry, and confirm returns a tally:
+
+```json
+{ "executed": 2, "armed": 0, "failed": 0, "skipped": 0 }
+```
 
 ## Scheduling
 
