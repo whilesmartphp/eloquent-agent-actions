@@ -94,6 +94,11 @@ class AgentAction extends Model
             ->where('owner_id', $ownerId);
     }
 
+    public function scopeForBatch(Builder $query, string $batch): Builder
+    {
+        return $query->where('batch', $batch);
+    }
+
     protected static function newFactory(): AgentActionFactory
     {
         return AgentActionFactory::new();

@@ -28,6 +28,10 @@ class AgentActionsServiceProvider extends ServiceProvider
         $this->app->singleton(ActionExecutor::class, function ($app) {
             return new ActionExecutor($app->make(ActionHandlerRegistry::class));
         });
+
+        $this->app->singleton(ActionConfirmer::class, function ($app) {
+            return new ActionConfirmer($app->make(ActionExecutor::class));
+        });
     }
 
     public function boot(): void

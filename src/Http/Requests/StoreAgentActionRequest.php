@@ -27,6 +27,7 @@ class StoreAgentActionRequest extends FormRequest
             'auto_confirm' => ['nullable', 'boolean'],
             'status' => ['nullable', 'string', 'max:40'],
             'idempotency_key' => ['nullable', 'string', 'max:191'],
+            'batch' => ['nullable', 'uuid'],
             'scheduled_at' => ['nullable', 'date'],
             'next_trigger_at' => ['nullable', 'date'],
             'repeat_rule' => ['nullable', 'string', 'max:255'],
