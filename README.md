@@ -40,8 +40,20 @@ $workspace->agentActions()->create([
 ```
 
 `payload` is the execution input; `metadata` is a separate free-form column for
-source, originating agent-run id, tags, or cost. An `idempotency_key` is
-generated per action when omitted.
+an originating agent-run id, tags, or cost. An `idempotency_key` is generated
+per action when omitted.
+
+An action can point back to whatever triggered it (a chat message, an inbound
+email, a webhook event) through the polymorphic `source`, alongside the `owner`
+it acts for and the `executed_resource` it produces:
+
+```php
+$action->source()->associate($chatMessage)->save();
+$action->source;   // the chat message, resolved back through morphTo
+```
+
+`source` carries no database foreign key (like `owner`), so cleaning up an
+action when its source is deleted is the host's choice, e.g. a model observer.
 
 ## Handlers
 

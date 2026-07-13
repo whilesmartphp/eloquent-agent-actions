@@ -28,6 +28,8 @@ class StoreAgentActionRequest extends FormRequest
             'status' => ['nullable', 'string', 'max:40'],
             'idempotency_key' => ['nullable', 'string', 'max:191'],
             'batch' => ['nullable', 'uuid'],
+            'source_type' => ['nullable', 'string', 'max:255'],
+            'source_id' => ['nullable'],
             'scheduled_at' => ['nullable', 'date'],
             'next_trigger_at' => ['nullable', 'date'],
             'repeat_rule' => ['nullable', 'string', 'max:255'],
