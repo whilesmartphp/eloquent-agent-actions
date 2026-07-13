@@ -25,6 +25,10 @@ return new class extends Migration
             // rejected as one unit. Null for a standalone action.
             $table->uuid('batch')->nullable();
 
+            // What triggered this action: the chat message, email, webhook event
+            // or other host entity the agent was acting on when it proposed it.
+            $table->nullableMorphs('source', 'agent_actions_source_index');
+
             $table->nullableMorphs('executed_resource', 'agent_actions_exec_resource_index');
             $table->text('error')->nullable();
 

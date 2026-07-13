@@ -21,6 +21,8 @@ class AgentActionResource extends JsonResource
             'status' => $this->status?->value,
             'idempotency_key' => $this->idempotency_key,
             'batch' => $this->batch,
+            'source_type' => $this->source_type,
+            'source_id' => $this->source_id,
             'executed_resource_type' => $this->executed_resource_type,
             'executed_resource_id' => $this->executed_resource_id,
             'error' => $this->error,

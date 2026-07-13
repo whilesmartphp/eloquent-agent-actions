@@ -56,6 +56,15 @@ class AgentAction extends Model
         return $this->morphTo();
     }
 
+    /**
+     * The host entity that triggered this action (a chat message, an email, a
+     * webhook event). Null for an action raised without one.
+     */
+    public function source(): MorphTo
+    {
+        return $this->morphTo('source');
+    }
+
     public function executedResource(): MorphTo
     {
         return $this->morphTo('executed_resource');

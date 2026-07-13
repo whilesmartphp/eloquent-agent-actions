@@ -122,6 +122,23 @@ class AgentActionApiTest extends TestCase
             ->assertJsonPath('data.data.0.status', 'executed');
     }
 
+    #[Test]
+    public function it_resolves_the_polymorphic_source_that_triggered_the_action(): void
+    {
+        $source = TestResource::create(['label' => 'chat-message']);
+
+        $action = AgentAction::create([
+            'owner_type' => self::OWNER,
+            'owner_id' => 1,
+            'action_type' => 'noop',
+            'source_type' => $source->getMorphClass(),
+            'source_id' => $source->getKey(),
+        ]);
+
+        $this->assertTrue($action->fresh()->source->is($source));
+        $this->assertInstanceOf(TestResource::class, $action->fresh()->source);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
