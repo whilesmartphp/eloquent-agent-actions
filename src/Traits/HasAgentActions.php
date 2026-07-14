@@ -11,7 +11,7 @@ trait HasAgentActions
 {
     public function agentActions(): MorphMany
     {
-        return $this->morphMany(AgentAction::class, 'owner');
+        return $this->morphMany(config('agent-actions.models.action', AgentAction::class), 'owner');
     }
 
     /**
