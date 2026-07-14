@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Support\CustomAgentAction;
 use Tests\Support\ExplodingActionHandler;
 use Tests\Support\RecordingActionHandler;
 use Tests\Support\TestOwner;
@@ -30,6 +31,20 @@ class AgentActionBatchTest extends TestCase
         $this->assertCount(1, $actions->pluck('batch')->unique());
         $this->assertEquals(3, AgentAction::query()->forBatch($batch)->where('status', 'proposed')->count());
         $this->assertEquals('low', $actions->first()->risk->value);
+    }
+
+    #[Test]
+    public function an_owners_actions_use_the_configured_action_model(): void
+    {
+        config()->set('agent-actions.models.action', CustomAgentAction::class);
+        $owner = TestOwner::create();
+
+        $actions = $owner->proposeActionBatch([
+            ['action_type' => 'test.echo', 'payload' => ['label' => 'a']],
+        ]);
+
+        $this->assertInstanceOf(CustomAgentAction::class, $actions->first());
+        $this->assertInstanceOf(CustomAgentAction::class, $owner->agentActions()->first());
     }
 
     #[Test]
